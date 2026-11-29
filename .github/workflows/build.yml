@@ -5,6 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Unzip source
+        run: |
+          unzip -q ANJIR_CLIENT_1.21.4_SOURCE.zip -d extracted
+          DIR=$(dirname $(find extracted -name "build.gradle*" | head -n 1))
+          cp -r "$DIR"/* .
       - uses: actions/setup-java@v4
         with:
           java-version: '21'
@@ -18,3 +23,4 @@ jobs:
         with:
           name: Anjir-Client-1.21.4
           path: build/libs/*.jar
+
